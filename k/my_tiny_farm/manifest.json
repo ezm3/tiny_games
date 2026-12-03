@@ -1,6 +1,6 @@
 {
-  "name": "Karlottas Farm",
-  "short_name": "Karlottas Farm",
+  "name": "Tiny Farm Game",
+  "short_name": "Tiny Farm Game",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
