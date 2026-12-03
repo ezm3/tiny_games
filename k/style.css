@@ -1,0 +1,423 @@
+/* Die ganze Seite füllt den Bildschirm ohne Extra-Ränder aus */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #6cc24a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Schwebende Leiste (HUD) am oberen Bildschirmrand */
+.hud-leiste {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 94vw;
+  padding: 8px 16px;
+  background-color: rgba(255, 253, 247, 0.9);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Kompakter Spieltitel in der schwebenden Leiste */
+.titel {
+  color: #3a5a40;
+  font-size: 1.2rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Die Knöpfe und der Zähler nebeneinander */
+.futter-leiste {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.futter-knopf {
+  background-color: #ffffff;
+  color: #2f3e46;
+  border: 2px solid #d8d2c3;
+  border-radius: 12px;
+  padding: 6px 13px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.futter-knopf:active {
+  transform: scale(0.96);
+}
+
+.futter-knopf:hover {
+  transform: translateY(-2px);
+  border-color: #5eba47;
+}
+
+.futter-knopf.aktiv {
+  background-color: #e9f8e3;
+  border-color: #5eba47;
+  color: #2c5e1a;
+}
+
+.futter-knopf.neu-knopf {
+  background-color: #5eba47;
+  border-color: #4aa335;
+  color: #ffffff;
+}
+
+.futter-knopf.neu-knopf:hover {
+  background-color: #4ea838;
+  border-color: #3d8a2a;
+}
+
+.futter-knopf.saat-knopf {
+  background-color: #fff6dc;
+  border-color: #e6be5c;
+  color: #6b4e16;
+}
+
+.futter-knopf.saat-knopf:hover {
+  border-color: #d4a02c;
+}
+
+.futter-knopf.laden-knopf {
+  background-color: #ffe8ef;
+  border-color: #f09bb4;
+  color: #7d2945;
+}
+
+.futter-knopf.laden-knopf:hover {
+  border-color: #d96b8d;
+}
+
+.zaehler {
+  background-color: #f7f4ec;
+  color: #3a5a40;
+  border: 2px solid #d8d2c3;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.muenzen-box {
+  background-color: #fff6d1;
+  border-color: #e6be5c;
+  color: #735008;
+}
+
+/* Das Vollbild-Fenster für deine große Farm */
+.farm-fenster {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+  background-color: #6cc24a;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.farm-fenster.zieht {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Die große Spiel-Leinwand im Vollbild-Fenster */
+#spiel-canvas {
+  display: block;
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Kleiner schwebender Hinweis unten (du kannst einfach durch ihn durchklicken) */
+.tipp {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background-color: rgba(255, 253, 247, 0.82);
+  color: #3a5a40;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Auswahl-Fenster (Modal) für neue Tiere */
+.modal-hintergrund {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background-color: rgba(30, 45, 35, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-hintergrund.versteckt {
+  display: none;
+}
+
+.modal-karte {
+  background-color: #fffdf7;
+  border: 4px solid #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  color: #2f3e46;
+}
+
+.modal-karte h2 {
+  margin: 0 0 6px 0;
+  color: #3a5a40;
+  font-size: 1.45rem;
+}
+
+.modal-text {
+  margin: 0 0 16px 0;
+  color: #556b5d;
+  font-size: 0.95rem;
+}
+
+.tier-auswahl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tier-wahl-knopf {
+  background-color: #ffffff;
+  border: 3px solid #d8d2c3;
+  border-radius: 14px;
+  padding: 10px 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #2f3e46;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tier-wahl-knopf:hover {
+  transform: translateY(-2px);
+  border-color: #5eba47;
+}
+
+.tier-wahl-knopf.aktiv {
+  background-color: #e9f8e3;
+  border-color: #5eba47;
+  color: #2c5e1a;
+}
+
+.modal-feld {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: bold;
+  color: #3a5a40;
+}
+
+.modal-feld input[type="text"] {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #d8d2c3;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.modal-feld input[type="text"]:focus {
+  border-color: #5eba47;
+}
+
+.farbe-zeile {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.farbe-zeile input[type="color"] {
+  width: 56px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: none;
+}
+
+.modal-aktionen {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* Zusätzliches Design für den Farm-Laden */
+.laden-karte {
+  max-width: 460px;
+}
+
+.laden-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.laden-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 2px solid #e6e0d2;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.laden-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.laden-item-titel {
+  font-weight: bold;
+  font-size: 0.98rem;
+  color: #2f3e46;
+}
+
+.laden-item-beschreibung {
+  font-size: 0.83rem;
+  color: #5c7063;
+}
+
+.kauf-knopf {
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 2px solid #e6be5c;
+  background-color: #fff6d1;
+  color: #6b4e16;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.kauf-knopf:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: #ffec9e;
+}
+
+.kauf-knopf.gekauft {
+  background-color: #e9f8e3;
+  border-color: #5eba47;
+  color: #2c5e1a;
+  cursor: default;
+}
+
+.laden-hinweis {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #c83e37;
+}
+
+.laden-aktionen {
+  justify-content: space-between;
+}
+
+.reset-knopf {
+  font-size: 0.85rem;
+  color: #8c3b3b;
+  border-color: #e4c2c2;
+}
+
+.reset-knopf:hover {
+  border-color: #c83e37;
+}
+
+/* === IPAD- & TOUCH-FEINSCHLIFF (etwas größere Knöpfe für Finger!) === */
+.tier-wahl-knopf,
+.kauf-knopf {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tier-wahl-knopf:active,
+.kauf-knopf:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (pointer: coarse) {
+  .hud-leiste {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .futter-knopf {
+    padding: 9px 14px;
+    font-size: 1rem;
+  }
+
+  .zaehler {
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
+
+  .kauf-knopf {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+
+  .tier-wahl-knopf {
+    padding: 12px 8px;
+  }
+}

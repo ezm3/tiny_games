@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Damit das Spiel auf dem iPad auch wie eine echte App auf dem Home-Bildschirm klappt -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Karlottas Farm">
+  <title>Karlottas Farm-Game</title>
+  <!-- Hier verbinden wir die Design-Datei (CSS) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Schwebende Spiel-Leiste (HUD) am oberen Bildschirmrand -->
+  <header class="hud-leiste">
+    <span class="titel">🌾 Karlottas Farm</span>
+    <div class="futter-leiste">
+      <button id="btn-karotte" class="futter-knopf aktiv" type="button">🥕 Karotte</button>
+      <button id="btn-apfel" class="futter-knopf" type="button">🍎 Apfel</button>
+      <button id="btn-saat" class="futter-knopf saat-knopf" type="button" title="Klicken zum Saatgut wechseln">🌱 Saat: 🥕 Karotte</button>
+      <button id="btn-tier-hinzufuegen" class="futter-knopf neu-knopf" type="button">➕ Tier</button>
+      <button id="btn-laden" class="futter-knopf laden-knopf" type="button">🏪 Laden</button>
+      <button id="btn-zu-hildegard" class="futter-knopf" type="button">🐑 Hildegard</button>
+      <div class="zaehler muenzen-box">🪙 <span id="muenzen-zaehler">20</span></div>
+      <div class="zaehler">🧺 <span id="ernte-zaehler">0</span></div>
+      <div class="zaehler" title="Gemampfte Leckerlis">🥕 <span id="mampf-zaehler">0</span></div>
+    </div>
+  </header>
+
+  <!-- Kleines Auswahl-Fenster für neue Tiere -->
+  <div class="modal-hintergrund versteckt" id="tier-modal">
+    <div class="modal-karte">
+      <h2>🐾 Neues Tier aussuchen</h2>
+      <p class="modal-text">Welches Tier soll auf deine Farm einziehen?</p>
+
+      <div class="tier-auswahl">
+        <button type="button" class="tier-wahl-knopf aktiv" data-art="schaf">🐑 Schaf</button>
+        <button type="button" class="tier-wahl-knopf" data-art="huhn">🐔 Huhn</button>
+        <button type="button" class="tier-wahl-knopf" data-art="ente">🦆 Ente</button>
+      </div>
+
+      <div class="modal-feld">
+        <label for="tier-name-eingabe">Name (optional):</label>
+        <input id="tier-name-eingabe" type="text" maxlength="16" placeholder="z. B. Flöckchen oder Berta">
+      </div>
+
+      <div class="modal-feld farbe-zeile">
+        <label for="tier-farbe-eingabe">Fell- oder Federfarbe:</label>
+        <input id="tier-farbe-eingabe" type="color" value="#FFFDF7">
+      </div>
+
+      <div class="modal-aktionen">
+        <button id="btn-modal-abbrechen" class="futter-knopf" type="button">Abbrechen</button>
+        <button id="btn-modal-erstellen" class="futter-knopf neu-knopf" type="button">Einziehen lassen! 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kleiner Farm-Laden für Münzen & Extras -->
+  <div class="modal-hintergrund versteckt" id="laden-modal">
+    <div class="modal-karte laden-karte">
+      <h2>🏪 Karlottas Farm-Laden</h2>
+      <p class="modal-text">Deine Münzen: <strong id="laden-muenzen">20</strong> 🪙 (Verdiene mehr durch Ernten & Füttern!)</p>
+
+      <div class="laden-liste" id="laden-liste"></div>
+      <div class="laden-hinweis" id="laden-hinweis"></div>
+
+      <div class="modal-aktionen laden-aktionen">
+        <button id="btn-farm-reset" class="futter-knopf reset-knopf" type="button">🗑️ Neu starten</button>
+        <button id="btn-laden-schliessen" class="futter-knopf neu-knopf" type="button">Fertig</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vollbild-Fenster, über das du durch deine ganze Farm scrollen kannst -->
+  <div class="farm-fenster" id="farm-fenster">
+    <canvas id="spiel-canvas" width="1800" height="1240"></canvas>
+  </div>
+
+  <p class="tipp">Ziehe mit Maus oder Finger über die Farm • Tippe zum Füttern, Streicheln, Pflanzen & Ernten</p>
+
+  <!-- Hier verbinden wir die Code-Datei (JavaScript), die alles zeichnet -->
+  <script src="script.js"></script>
+</body>
+</html>
